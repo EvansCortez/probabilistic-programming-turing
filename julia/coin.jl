@@ -25,7 +25,7 @@ println("Coin flipped: $flip")   # true = heads, false = tails
 # TODO: print how many heads out of how many flips
 
 flips = [1, 0, 0, 1, 0, 1, 0, 1, 0, 0] # Example data: replace with your actual flips
-println("Heads: $(sum(flips)), Total flips: $(length(flips))")
+println("Heads: $(sum(flips)), Tails: $(length(flips) - sum(flips)), Total flips: $(length(flips))")
 
 # ------------------------------------------------------------
 # STEP 3: The model (describe the problem)
