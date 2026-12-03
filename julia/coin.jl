@@ -64,7 +64,12 @@ println("Probably between: ", round(low, digits=2), " and ", round(high, digits=
 
 # TODO: a plain-language verdict with if / else:
 #   if 0.5 is between low and high → "Can't say it's unfair"
-#   otherwise                       → "Looks unfair"
+#   otherwise  
+if low <= 0.5 <= high
+    println("Verdict: Can't say it's unfair")
+else
+    println("Verdict: Looks unfair")
+end                     
 
 # ------------------------------------------------------------
 # STEP 6: Chart for the slides
