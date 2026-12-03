@@ -75,6 +75,8 @@ end
 # STEP 6: Chart for the slides
 # Written by: Evans Cortez
 # ------------------------------------------------------------
-histogram(p_samples, label="", xlabel="p (chance of heads)", title="What we believe about the coin")
-vline!([0.5], label="fair coin")    # draw a line at the fair value
+histogram(p_samples, label="", xlabel="p (chance of heads)",
+          ylabel="number of guesses", title="What we believe about the coin")
+vline!([0.5], label="fair coin", linewidth=3, color=:red)
+vline!([low, high], label="90% range", linestyle=:dash, color=:black)
 savefig(joinpath(@__DIR__, "..", "plots", "coin.png"))
