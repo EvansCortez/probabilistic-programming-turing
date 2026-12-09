@@ -1,4 +1,5 @@
-
+#Pokemon TCG Simulator
+#Written By Joseph Picarella and Evans Cortez
 using Random
 
 
@@ -12,7 +13,7 @@ rarities = ["Common", "Uncommon", "Rare", "Double Rare", "Illustration Rare", "U
 # Probability percentages
 probabilities = [48.0, 25.0, 15.0, 5.0, 3.0, 1.5, 1.0, 0.5, 0.7, 0.3]
 
-#creates a datanase hashtable to map rarities to various pokemon
+#creates a database hashtable to map rarities to various pokemon
 
 pokemon_cards = Dict(
 
