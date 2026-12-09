@@ -186,3 +186,19 @@ end
 
 
 main()
+
+
+
+# ------------------------------------------------------------
+# THE PROBABILISTIC MODEL (same as coin.jl, new data)
+# Written by: Evans Cortez
+# ------------------------------------------------------------
+ @model function pokemon_model(y)
+    # PRIOR: p could be anything from 0 to 1
+    p ~ Beta(1, 1)
+
+    # DATA: each card is rare with chance p
+    # (check_args=false skips a false alarm at p = 1.0)
+    for i in eachindex(y)
+        y[i] ~ Bernoulli(p; check_args=false)
+    end
