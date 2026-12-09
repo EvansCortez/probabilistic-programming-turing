@@ -26,7 +26,7 @@ println("Coin flipped: $flip")
 # STEP 2: The data (what actually happened)
 # Written by: Evans Cortez
 # ------------------------------------------------------------
-flips = [1, 0, 0, 1, 0, 1, 0, 1, 0, 0]   # 1 = heads, 0 = tails
+flips = [1, 0, 0, 1, 1, 0, 1, 0, 0, 0]   # our 10 real flips: 1 = heads, 0 = tails
 println("Heads: $(sum(flips)), Tails: $(length(flips) - sum(flips)), Total flips: $(length(flips))")
 
 # ------------------------------------------------------------
@@ -62,9 +62,7 @@ high = quantile(p_samples, 0.95)  # 5% of guesses are above this
 println("Best guess for p: ", round(best, digits=2))
 println("Probably between: ", round(low, digits=2), " and ", round(high, digits=2))
 
-# TODO: a plain-language verdict with if / else:
-#   if 0.5 is between low and high → "Can't say it's unfair"
-#   otherwise  
+# VERDICT: is 0.5 (a fair coin) inside our range?
 if low <= 0.5 <= high
     println("Verdict: Can't say it's unfair")
 else
