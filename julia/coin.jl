@@ -26,7 +26,7 @@ println("Coin flipped: $flip")
 # STEP 2: The data (what actually happened)
 # Written by: Evans Cortez
 # ------------------------------------------------------------
-flips = [1, 0, 0, 1, 1, 0, 1, 0, 0, 0]   # our 10 real flips: 1 = heads, 0 = tails
+flips = [1, 0, 0, 1, 1, 0, 1, 0, 0, 0]   # our 10 flips: 1 = heads, 0 = tails
 println("Heads: $(sum(flips)), Tails: $(length(flips) - sum(flips)), Total flips: $(length(flips))")
 
 # ------------------------------------------------------------

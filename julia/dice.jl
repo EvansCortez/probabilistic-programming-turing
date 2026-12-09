@@ -1,4 +1,7 @@
 #Dice roll Created by: Joseph Picarella
+import Pkg
+Pkg.activate(@__DIR__)
+
 using Random
 using Plots
 
@@ -31,9 +34,12 @@ function dice_simulation()
     println("Number of matching rolls: ", same_number)
     println("Probability of rolling doubles: ", round(probability, digits=2), "%")
 
-    # This code creates the chart 
-    bar(1:6, matches, title = "Probability of Rolling the Same Number", 
-    xlabel = "Matching Dice Number",ylabel = "Number of Matches",label = "Matching Rolls",xticks = 1:6)
+    # This code creates and saves the chart
+    chart = bar(1:6, matches, title = "Probability of Rolling the Same Number",
+        xlabel = "Matching Dice Number", ylabel = "Number of Matches",
+        label = "Matching Rolls", xticks = 1:6)
+    display(chart)
+    savefig(chart, joinpath(@__DIR__, "..", "plots", "dice.png"))
 
 end
 
