@@ -1,19 +1,41 @@
+#Dice roll Created by: Joseph Picarella
 using Random
+using Plots
 
-# creates a function called roll_dice
-function roll_dice()
-    die1 = rand(1:6)
-    die2 = rand(1:6)
-#creates variables for both die of which pick a number between 1 and 6
-    total = die1 + die2
-    #takes the chosen number values for each die and adds them to recieve the total
+function dice_simulation()
 
-    return die1, die2, total 
+    # determins the number of rolls
+    num_rolls = 10000
+
+    # Count matching dice
+    same_number = 0
+
+    # Stores the results for each number
+    matches = zeros(Int, 6)
+
+    # For loop to go through the dice and checks for the same number 
+    for i in 1:num_rolls
+
+        die1 = rand(1:6)
+        die2 = rand(1:6)
+
+        if die1 == die2
+            same_number += 1 #increases the matching counter if the same number is rolled
+            matches[die1] += 1
+        end
+    end
+
+    # This code calculates the probability percentage of rolling the same number
+    probability = same_number / num_rolls * 100
+
+    println("Number of matching rolls: ", same_number)
+    println("Probability of rolling doubles: ", round(probability, digits=2), "%")
+
+    # This code creates the chart 
+    bar(1:6, matches, title = "Probability of Rolling the Same Number", 
+    xlabel = "Matching Dice Number",ylabel = "Number of Matches",label = "Matching Rolls",xticks = 1:6)
+
 end
 
-
-for i in 1:10 #simple julia for loop which rolls the dice 10 times
-    die1, die2, total = roll_dice()
-#prints results($i is displays the roll number and the $ is used to insert variables)
-    println("Roll $i: Die 1 = $die1, Die 2 = $die2, Total = $total")
-end
+# This calls the function and runs the simulation
+dice_simulation()
