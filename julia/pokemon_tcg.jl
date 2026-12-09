@@ -203,3 +203,9 @@ main()
     for i in eachindex(y)
         y[i] ~ Bernoulli(p; check_args=false)
     end
+end
+
+# ------------------------------------------------------------
+# USE THE MODEL: can it find the true probability?
+# Written by: Evans Cortez
+# ------------------------------------------------------------
